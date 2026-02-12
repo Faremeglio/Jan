@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Итоги января 2026</title>
+<meta name="description" content="Итоги января 2026: скорость, качество, эффективность, риски, стабильность ИТ" />
+
+<style>
+:root{
+  --bg:#0b1020;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.045);
+  --stroke:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.90);
+  --muted:rgba(255,255,255,.65);
+
+  --red:#ef4444;
+  --green:#22c55e;
+  --yellow:#eab308;
+  --blue:#60a5fa;
+
+  --brand1:#7c3aed;
+  --brand2:#06b6d4;
+
+  --radius:18px;
+  --shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,.28), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(6,182,212,.22), transparent 55%),
+    radial-gradient(900px 600px at 50% 95%, rgba(34,197,94,.14), transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+
+.wrap{max-width:1120px;margin:0 auto;padding:34px 20px 70px}
+
+.header{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+  margin-bottom: 14px;
+}
+h1{
+  font-size: clamp(30px, 4vw, 44px);
+  margin:0;
+  letter-spacing: -.6px;
+}
+.sub{
+  color: var(--muted);
+  margin: 6px 0 0;
+  line-height:1.5;
+}
+
+.pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.card.soft{
+  background: var(--card2);
+  box-shadow: none;
+}
+
+@media (max-width: 900px){
+  .grid{gap: 12px;}
+}
+
+.sectionTitle{
+  margin: 30px 0 10px;
+  font-size: 20px;
+  letter-spacing: -.2px;
+}
+
+.links a{ color: var(--blue); text-decoration:none; }
+.links a:hover{ text-decoration:underline; }
+
+.badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.04);
+  color: var(--muted);
+}
+
+.kpi{
+  grid-column: span 12;
+  padding: 18px;
+}
+@media (min-width: 900px){
+  .kpi{grid-column: span 12;}
+}
+
+.kpiGrid{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+.kpiItem{
+  grid-column: span 12;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.04);
+}
+@media (min-width: 900px){
+  .kpiItem{grid-column: span 4;}
+}
+
+.kpiLabel{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.kpiValue{
+  font-size: 22px;
+  letter-spacing: -.2px;
+  font-weight: 700;
+}
+.kpiDelta{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.delta{
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.03);
+  font-size: 12px;
+  color: var(--muted);
+}
+.delta.up{ border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.10); color: rgba(255,255,255,.86); }
+.delta.down{ border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10); color: rgba(255,255,255,.86); }
+.delta.flat{ border-color: rgba(234,179,8,.35); background: rgba(234,179,8,.10); color: rgba(255,255,255,.86); }
+
+.small{font-size: 13px; color: var(--muted); line-height: 1.6;}
+
+.block{
+  grid-column: span 12;
+}
+
+@media (min-width: 900px){
+  .block.half{ grid-column: span 6; }
+}
+
+.metric{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.03);
+  margin: 10px 0;
+}
+
+.metric b{font-weight: 650;}
+.metric .hint{color: var(--muted); font-size: 13px; margin-top: 3px;}
+
+.goal{
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(34,197,94,.30);
+  background: rgba(34,197,94,.10);
+}
+
+.goal h3{
+  margin:0 0 8px;
+  font-size: 14px;
+  letter-spacing: .1px;
+  color: rgba(255,255,255,.88);
+}
+.goal ul{margin:8px 0 0 18px; color: rgba(255,255,255,.86);}
+.goal li{margin: 4px 0;}
+
+.inits{
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,.035);
+}
+.inits h3{
+  margin:0 0 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,.88);
+}
+.inits ul{margin:8px 0 0 18px; color: rgba(255,255,255,.86);}
+.inits li{margin: 4px 0;}
+
+hr.sep{
+  border:none;
+  height:1px;
+  background: rgba(255,255,255,.10);
+  margin: 18px 0;
+}
+
+footer{
+  margin-top: 34px;
+  color: rgba(255,255,255,.45);
+  font-size: 13px;
+  display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <h1>Итоги января 2026</h1>
+      <p class="sub">Скорость • Качество • Эффективность • Риски • Стабильность ИТ</p>
+    </div>
+    <div class="pill">📌 Внутренний отчёт • январь 2026</div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="card soft">
+    <div class="grid">
+      <div class="block half">
+        <div class="badge">Навигация</div>
+        <p class="small" style="margin:10px 0 0;">
+          🔵 Обещания и фокус — <span class="links"><a href="#">по этой ссылке</a></span><br>
+          📊 Измеримые цели — <span class="links"><a href="#">по этой ссылке</a></span><br>
+          📱 Эпики и идеи — <span class="links"><a href="#">по этой ссылке</a></span><br>
+          📅 Итоги за декабрь 2025 — <span class="links"><a href="#">тут</a></span>
+        </p>
+      </div>
+
+      <div class="block half">
+        <div class="badge">Главные выводы месяца</div>
+        <ul class="small" style="margin:10px 0 0 18px;">
+          <li><b>Скорость просела:</b> доля 30-мин сервиса в январе ниже декабрьской; среднее время доставки выросло.</li>
+          <li><b>Качество ухудшилось:</b> опоздания и стоимость лояльности выше уровня 4Q 2025.</li>
+          <li><b>Экономика:</b> вознаграждение за заказ и доля cost delivery от выручки немного выросли; продуктивность курьеров слегка улучшилась.</li>
+          <li><b>ИТ стабильнее:</b> недоступность ниже декабрьской (40 мин vs 73).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI DASHBOARD -->
+  <div class="card kpi" style="margin-top:14px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div class="badge">Мини-дашборд</div>
+        <div class="small" style="margin-top:8px;">Ключевые метрики и динамика к декабрю / 4Q 2025</div>
+      </div>
+      <div class="pill">📈 Январь 2026</div>
+    </div>
+
+    <div class="kpiGrid">
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>30-мин сервис — сеть</span>
+          <span class="delta down">↓ 15,42% → 3,25%</span>
+        </div>
+        <div class="kpiValue">3,25%</div>
+        <div class="kpiDelta">Декабрь: 15,42% (хуже)</div>
+      </div>
+
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>30-мин сервис — МСК</span>
+          <span class="delta down">↓ 19,84% → 3,32%</span>
+        </div>
+        <div class="kpiValue">3,32%</div>
+        <div class="kpiDelta">Декабрь: 19,84% (хуже)</div>
+      </div>
+
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>Среднее время доставки</span>
+          <span class="delta up">↑ 55 → 84 мин</span>
+        </div>
+        <div class="kpiValue">84 мин</div>
+        <div class="kpiDelta">Декабрь: 55 мин (хуже)</div>
+      </div>
+
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>Опоздания всего</span>
+          <span class="delta up">↑ 10,81% → 15,72%</span>
+        </div>
+        <div class="kpiValue">15,72%</div>
+        <div class="kpiDelta">4Q 2025: 10,81% (хуже)</div>
+      </div>
+
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>Недоступность ИТ</span>
+          <span class="delta down">↓ 73 → 40 мин</span>
+        </div>
+        <div class="kpiValue">40 мин</div>
+        <div class="kpiDelta">Декабрь: 73 мин (лучше)</div>
+      </div>
+
+      <div class="kpiItem">
+        <div class="kpiLabel">
+          <span>Cost delivery от выручки</span>
+          <span class="delta up">↑ 11,28% → 11,96%</span>
+        </div>
+        <div class="kpiValue">11,96%</div>
+        <div class="kpiDelta">Декабрь: 11,28% (хуже)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEED -->
+  <div class="sectionTitle">🔷 Высокая скорость доставки</div>
+  <div class="card">
+    <div class="metric">
+      <div>
+        <b>30-минутный сервис</b>
+        <div class="hint">Январь: сеть 3,25%, МСК 3,32% • Декабрь: сеть 15,42%, МСК 19,84%</div>
+      </div>
+      <div class="delta down">↓ просадка</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Среднее время доставки</b>
+        <div class="hint">Январь: 84 мин • Декабрь: 55 мин</div>
+      </div>
+      <div class="delta up">↑ хуже</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Население</b>
+        <div class="hint">56% → 57% (+1)</div>
+      </div>
+      <div class="delta flat">≈</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Заказы</b>
+        <div class="hint">64% → 66% (+2)</div>
+      </div>
+      <div class="delta flat">≈</div>
+    </div>
+
+    <div class="goal">
+      <h3>🎯 Цель Q1 2026</h3>
+      30-минутный сервис: <b>30% сеть</b>, <b>35% заказов МСК</b>
+    </div>
+
+    <div class="inits">
+      <h3>Ключевые инициативы</h3>
+      <ul>
+        <li>Фокус на МО и ускорении: найти скопления спроса вне 1 часа, чтобы понять, где ускорение даст максимальный эффект</li>
+        <li>Предсказание зоны в зависимости от метрик (МО): квантильный подход</li>
+        <li>Сегментация домов клиентов по возрасту дома, обеспеченности, функциональности и кол-ву населения</li>
+        <li>Исследован потенциал территорий Новой Москвы и МО развития и ускорения доставки</li>
+        <li>Сервис гибкого временного интервала 25–40 мин</li>
+        <li>Автообновление вкладок «Сборка» и «Доступные» при открытой смене</li>
+        <li>Маршрутизация: улучшения для кучности маршрутов в режиме завалов</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUALITY -->
+  <div class="sectionTitle">🔷 Высокое качество доставки</div>
+  <div class="card">
+    <div class="metric">
+      <div>
+        <b>Опоздания</b>
+        <div class="hint">Январь: 15,72% • 4Q 2025: 10,81%</div>
+      </div>
+      <div class="delta up">↑ хуже</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Доля заказов с обращениями</b>
+        <div class="hint">Январь: 0,71% • 4Q 2025: 0,68%</div>
+      </div>
+      <div class="delta up">↑ хуже</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Потери за лояльность на заказ</b>
+        <div class="hint">Январь: 11,19 ₽ • 4Q 2025: 5,66 ₽</div>
+      </div>
+      <div class="delta up">↑ хуже</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Суммарные выплаты бонусов/купонов за опоздания</b>
+        <div class="hint">Январь 2026: 138 021 031 ₽</div>
+      </div>
+      <div class="badge">факт</div>
+    </div>
+
+    <div class="goal">
+      <h3>🎯 Цель Q1 2026</h3>
+      <ul>
+        <li>Опозданий всего: <b>8,5%</b></li>
+        <li>Опозданий в 30-минутном сервисе: <b>10%</b></li>
+        <li>Траты на лояльность: <b>4 ₽</b> на заказ</li>
+        <li>Доля заказов с обращениями: <b>0,5%</b></li>
+      </ul>
+    </div>
+
+    <div class="inits">
+      <h3>Ключевые инициативы</h3>
+      <ul>
+        <li>Обновлённая логика отключений курьеров за перебор обращений</li>
+        <li>Автообновление вкладок «Доступные», «Сборка»</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ECONOMICS -->
+  <div class="sectionTitle">🔷 Высокая экономическая эффективность</div>
+  <div class="card">
+    <div class="metric">
+      <div>
+        <b>Среднее вознаграждение курьера за заказ</b>
+        <div class="hint">Январь: 141,42 ₽ • Декабрь: 137,28 ₽</div>
+      </div>
+      <div class="delta up">↑ выше</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Стоимость доставки от выручки</b>
+        <div class="hint">Январь: 11,96% • Декабрь: 11,28%</div>
+      </div>
+      <div class="delta up">↑ хуже</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Лояльность при опозданиях на заказ</b>
+        <div class="hint">Январь: 11,6 ₽ • Декабрь: 11,6 ₽</div>
+      </div>
+      <div class="delta flat">= без изменений</div>
+    </div>
+
+    <div class="metric">
+      <div>
+        <b>Среднее количество заказов у курьеров в час</b>
+        <div class="hint">Январь: 4,18 • Декабрь: 4,14</div>
+      </div>
+      <div class="delta down">↓ лучше</div>
+    </div>
+
+    <div class="goal">
+      <h3>🎯 Цель Q1 2026</h3>
+      <ul>
+        <li>Стоимость доставки от выручки: <b>11%</b></li>
+        <li>Стоимость доставки за заказ: <b>~145,58 ₽</b></li>
+        <li>Лояльность при опозданиях: <b>~4 ₽</b></li>
+        <li>Заказы в час: <b>~4,5</b></li>
+      </ul>
+    </div>
+
+    <div class="inits">
+      <h3>Ключевые инициативы</h3>
+      <ul>
+        <li>Анализ доплат за новый год</li>
+        <li>Тест изменения доплат за вес</li>
+        <li>Исследование целей курьеров по чаевым</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RISKS -->
+  <div class="sectionTitle">🔷 Минимум рисков и штрафов</div>
+  <div class="card">
+    <div class="goal">
+      <h3>🎯 Цель Q1 2026</h3>
+      Отсутствие рисков и санкционных потерь.
+    </div>
+    <div class="inits">
+      <h3>Ключевые инициативы</h3>
+      <ul>
+        <li>МП «Велосипеды» от куратора</li>
+        <li>Удалось сохранить (продлить на время праздников и непогод) возможность использования льготного периода для курьеров в Москве по КИС АРТу</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- IT STABILITY -->
+  <div class="sectionTitle">🔷 Стабильность ИТ продуктов</div>
+  <div class="card">
+    <div class="metric">
+      <div>
+        <b>Недоступность</b>
+        <div class="hint">Январь: 40 минут • Декабрь: 73 минуты</div>
+      </div>
+      <div class="delta down">↓ лучше</div>
+    </div>
+
+    <div class="inits">
+      <h3>Ключевые инициативы</h3>
+      <ul>
+        <li>Актуализация внутренних алармов</li>
+        <li>Закрытие потенциальных уязвимостей</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div>© <span id="y"></span> Команда</div>
+    <div class="mono">static html • v1.2</div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
